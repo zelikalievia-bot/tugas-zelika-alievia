@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 170.1,
+      "left": 359.7,
+      "rotate": 90,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 113.9, "left": 38.2, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp2", "top": 48, "left": 177.64, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -28.03,
+      "left": 319.54,
+      "rotate": 270,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "oled1:GND", "esp2:GND.2", "black", [ "h-38.4", "v48" ] ],
+    [ "oled1:VCC", "esp2:3V3", "red", [ "h0" ] ],
+    [ "oled1:SCL", "esp2:22", "green", [ "h-28.8", "v86.1" ] ],
+    [ "oled1:SDA", "esp2:21", "green", [ "h-19.2", "v124.73" ] ],
+    [ "pot1:VCC", "esp2:3V3", "red", [ "v0", "h76", "v-105.6" ] ],
+    [ "pot1:SIG", "esp2:34", "green", [ "v9.6", "h76.4", "v-76.8" ] ],
+    [ "pot1:GND", "esp2:GND.1", "black", [ "v0" ] ],
+    [ "bz1:2", "esp2:25", "red", [ "h-57.6", "v57.2", "h-124.8", "v-115.2" ] ],
+    [ "bz1:1", "esp2:GND.1", "black", [ "h-48", "v86.4", "h-144", "v-86.4" ] ]
+  ],
+  "dependencies": {}
+}
+
+
+
